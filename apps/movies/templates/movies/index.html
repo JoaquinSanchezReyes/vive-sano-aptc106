@@ -1,0 +1,39 @@
+{% extends 'movies/fragments/base.html' %}
+{% block main-content %}
+    <div class="row">
+        <!-- BOTÓN DE AGREGAR -->
+        <div class="col s12" style="margin-bottom: 20px; text-align: right;">
+            <a href="{% url 'movies:movies-create' %}" class="btn red">+ AGREGAR NUEVO</a>
+        </div>
+
+        <!-- LISTA DE PACIENTES -->
+        {% if registros %}
+            {% for registro in registros %}
+                <div class="col s12 m4">
+                    <div class="card">
+                        <div class="card-image">
+                            {% if registro.image %}
+                                <img src="{{ registro.image.url }}" height="250px" style="object-fit: cover;">
+                            {% endif %}
+                        </div>
+                        <div class="card-content">
+                            <span class="card-title" style="font-size: 1.2rem; font-weight: bold;">{{ registro.name }}</span>
+                            <p><b>Fecha:</b> {{ registro.fecha_visita }}</p>
+                            <p><b>Herida:</b> {{ registro.tipo_herida }}</p>
+                            <p style="color: #666; font-size: 0.9em; margin-top: 10px;">Ingresado el: {{ registro.created|date:"d/m/Y" }}</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="{{ registro.get_detail_url }}">Ver Detalle Clínico</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="col s12">
+                <div class="card-panel red white-text">
+                    No hay registros de pacientes actualmente
+                </div>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}
